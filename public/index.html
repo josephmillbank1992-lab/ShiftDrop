@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a17">
+  <meta name="description" content="ShiftDrop connects Essex businesses with local people looking for flexible shifts in hospitality, retail, events and cleaning. Join the launch waitlist.">
+  <meta property="og:title" content="ShiftDrop | Flexible shifts in Essex">
+  <meta property="og:description" content="Get connected. Get booked. Get paid. Be part of the first drop in Essex.">
+  <meta property="og:type" content="website">
+  <title>ShiftDrop | Flexible shifts in Essex</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/waitlist.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="dark">
+    <header class="wrap header">
+      <a class="logo" href="#top" aria-label="ShiftDrop home">shiftdrop<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="button small lime" href="#waitlist">Join the waitlist</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow status">Coming soon · Essex, UK</p>
+          <h1 id="hero-title">Get connected.<br>Get booked.<br><em>Get paid.</em></h1>
+          <p class="intro">Flexible shifts for local people. Extra hands for local businesses. ShiftDrop brings the two together, starting in Essex.</p>
+          <div class="actions">
+            <a class="button lime" data-audience="worker" href="#waitlist">I’m looking for work</a>
+            <a class="button outline" data-audience="business" href="#waitlist">I’m hiring staff</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="/assets/first-drop.jpg" alt="Two hospitality coworkers sharing a laugh behind a café counter" width="920" height="1150" fetchpriority="high">
+        </figure>
+      </section>
+      <div class="slogan"><p class="wrap">It’s not who you know. <strong>It’s being in the know.</strong></p></div>
+      <section class="paper" aria-labelledby="benefits-title">
+        <div class="wrap section">
+          <h2 id="benefits-title">Good shifts.<br>Good people.</h2>
+          <div class="cards">
+            <article class="card">
+              <p class="eyebrow">For workers</p>
+              <h3>Fit work around your life.</h3>
+              <p>Find local shifts and apply for the ones that suit your schedule. Pick up extra work on your terms.</p>
+              <a data-audience="worker" href="#waitlist">Join as a worker</a>
+            </article>
+            <article class="card">
+              <p class="eyebrow">For businesses</p>
+              <h3>Get cover when you need it.</h3>
+              <p>Post shifts, review applications and offer work to the people you choose. Cover busy periods, events and gaps in the rota.</p>
+              <a data-audience="business" href="#waitlist">Join as a business</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="how" class="paper" aria-labelledby="how-title">
+        <div class="wrap section rule">
+          <h2 id="how-title">How it works</h2>
+          <p class="section-intro">Once ShiftDrop launches, here’s how a shift will get filled.</p>
+          <ol class="steps">
+            <li><span aria-hidden="true">1</span><h3>Find or post a shift</h3><p>Businesses post the shifts they need covered. Workers apply for shifts that fit.</p></li>
+            <li><span aria-hidden="true">2</span><h3>Book the shift</h3><p>Businesses review applications and send an offer. Workers can accept if it suits them.</p></li>
+            <li><span aria-hidden="true">3</span><h3>Work and get paid</h3><p>Workers complete their booked shifts and get paid for their time.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="paper" aria-labelledby="industries-title">
+        <div class="wrap section rule industries">
+          <h2 id="industries-title">Where we’re starting</h2>
+          <ul>
+            <li>Hospitality</li><li>Retail</li><li>Events</li><li>Cleaning</li>
+          </ul>
+        </div>
+      </section>
+      <section class="wrap section signup" id="waitlist" aria-labelledby="waitlist-title">
+        <div>
+          <p class="eyebrow status">Launching in Essex first</p>
+          <h2 id="waitlist-title">Be part of the <em>first drop.</em></h2>
+          <p class="intro">Register your interest and be among the first to hear when ShiftDrop launches in Essex.</p>
+        </div>
+        <form id="signup-form" action="/api/waitlist" method="post">
+          <fieldset class="audience">
+            <legend>I’m joining as</legend>
+            <label><input required type="radio" name="audience" value="worker" checked> <span>A worker</span></label>
+            <label><input required type="radio" name="audience" value="business"> <span>A business</span></label>
+          </fieldset>
+          <div class="fields">
+            <label>Full name<input required name="fullName" autocomplete="name" maxlength="100"></label>
+            <label id="company-field" hidden>Business name<input name="businessName" autocomplete="organization" maxlength="120" disabled></label>
+            <label>Email address<input required type="email" name="email" autocomplete="email" maxlength="254"></label>
+            <label>Town or postcode area<input required name="location" maxlength="80" placeholder="e.g. Chelmsford or CM1"></label>
+          </div>
+          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="consent"><input required type="checkbox" name="consent" value="yes"> <span>Email me about the ShiftDrop launch. I can withdraw my consent at any time. Read the <a href="/privacy.html">privacy policy</a>.</span></label>
+          <button class="button lime submit" type="submit" disabled>Count me in</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite">Checking waitlist availability…</p>
+          <noscript><p>Enable JavaScript to join the waitlist.</p></noscript>
+        </form>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="logo" href="#top" aria-label="ShiftDrop home">shiftdrop<span>.</span></a>
+      <nav aria-label="Footer"><span id="social-links" hidden></span><a href="/privacy.html">Privacy policy</a></nav>
+    </footer>
+  </div>
+</body>
+</html>
