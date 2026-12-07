@@ -23,3 +23,4 @@ revoke all on table public.worker_waitlist, public.business_waitlist from public
 grant select, insert on table public.worker_waitlist, public.business_waitlist to service_role;
 
 commit;
+

@@ -98,3 +98,4 @@ module.exports = async function waitlist(req, res) {
     return res.status(502).json({ message: 'We couldn’t save your registration. Please try again.' });
   }
 };
+

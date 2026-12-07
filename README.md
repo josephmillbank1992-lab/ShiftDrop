@@ -15,3 +15,4 @@ Deploy the repository to Vercel as an Other project. The static pages are in `pu
 5. Set `SHIFTDROP_WAITLIST_OPEN=true`, redeploy to a preview environment, submit a synthetic registration through each audience path, and verify both tables. Remove the test rows before using the database for public registrations.
 
 The waitlist captures consent for launch emails. Use the configured privacy inbox to handle withdrawals and delete the corresponding rows. Launch emails can be sent when the Essex rollout is ready.
+

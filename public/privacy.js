@@ -15,3 +15,4 @@ fetch('/api/waitlist')
     document.querySelector('#privacy-preview').hidden = config.open;
   })
   .catch(() => {});
+
