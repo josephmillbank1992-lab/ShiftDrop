@@ -2,6 +2,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const tables = { worker: 'worker_waitlist', business: 'business_waitlist' };
 const maxBodyBytes = 4096;
 const consentVersion = 'launch-email-v1';
+const { deliver } = require('../lib/delivery');
 
 function clean(input, max) {
   if (typeof input !== 'string') return '';
@@ -92,6 +93,9 @@ module.exports = async function waitlist(req, res) {
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error('Database returned ' + response.status);
+    // The insert trigger records email jobs in the same transaction as the sign-up.
+    // Failure to send must never turn a saved registration into an apparent failure.
+    try { await deliver(audience, email); } catch { console.error('Waitlist email processing deferred'); }
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error('Waitlist write failed:', error.name);
