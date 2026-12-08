@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Waiting lists | ShiftDrop</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <header class="wrap header"><a class="logo" href="/">shiftdrop<span>.</span></a><button id="logout" class="button small outline" hidden>Sign out</button></header>
+  <main class="wrap section admin">
+    <p class="eyebrow">Your launch, taking shape</p><h1>Waiting lists<em>.</em></h1>
+    <p id="status" class="form-status" role="status" aria-live="polite"></p>
+    <form id="login" class="fields" hidden>
+      <h2>Sign in</h2><p>Use your ShiftDrop admin account to view registrations.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button lime" type="submit">Sign in</button>
+    </form>
+    <section id="dashboard" hidden aria-label="Waiting list management">
+      <div class="toolbar">
+        <label>Waiting list<select id="audience"><option value="worker">Workers</option><option value="business">Businesses</option></select></label>
+        <label>Show<select id="active"><option value="true">Opted in for launch emails</option><option value="false">All registrations</option></select></label>
+        <button id="refresh" class="button outline">Refresh</button>
+        <button id="export" class="button lime">Export CSV</button>
+      </div>
+      <p id="total" class="total"></p>
+      <p class="hint">The launch email list excludes anyone who unsubscribed. CSV files open in Excel or Google Sheets.</p>
+      <div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Business</th><th>Location</th><th>Joined</th><th>Launch emails</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="toolbar pagination"><button id="previous" class="button outline">Previous</button><p id="page"></p><button id="next" class="button outline">Next</button></div>
+      <aside class="email-status"><h2>Automatic emails</h2><p id="email-status"></p><button id="retry" class="button outline">Retry pending emails</button><p class="hint">“Sent” means accepted by the email provider. Inbox delivery and bounces are checked in the email service.</p></aside>
+    </section>
+  </main>
+</body></html>
