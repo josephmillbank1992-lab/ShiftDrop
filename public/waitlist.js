@@ -44,7 +44,9 @@ fetch('/api/waitlist', { headers: { Accept: 'application/json' } })
     submit.disabled = !available;
     showStatus(available ? '' : 'The waitlist will open soon.');
   })
-  .catch(() => showStatus('The waitlist is currently unavailable. Please check back soon.'));
+  .catch(() =>
+    showStatus('The waitlist is currently unavailable. Please check back soon.')
+  );
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -57,24 +59,36 @@ form.addEventListener('submit', async (event) => {
   try {
     const response = await fetch('/api/waitlist', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
       body: JSON.stringify(fields),
     });
     const result = await response.json();
     if (!response.ok) {
-      showStatus(result.message || 'We couldn’t save your registration. Please try again.', 'error');
+      showStatus(
+        result.message ||
+          'We couldn’t save your registration. Please try again.',
+        'error'
+      );
       return;
     }
     form.reset();
     form.elements.audience.value = fields.audience;
     selectAudience();
-    showStatus('You’re on the list. We’ll email you about the ShiftDrop launch.', 'success');
+    showStatus(
+      'You’re on the list. We’ll email you about the ShiftDrop launch.',
+      'success'
+    );
   } catch {
-    showStatus('We couldn’t save your registration. Please try again.', 'error');
+    showStatus(
+      'We couldn’t save your registration. Please try again.',
+      'error'
+    );
   } finally {
     submit.disabled = false;
     submit.textContent = 'Count me in';
     form.removeAttribute('aria-busy');
   }
 });
-

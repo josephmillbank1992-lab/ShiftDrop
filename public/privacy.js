@@ -1,5 +1,5 @@
 fetch('/api/waitlist')
-  .then((response) => response.ok ? response.json() : null)
+  .then((response) => (response.ok ? response.json() : null))
   .then((config) => {
     if (!config?.privacy) return;
     const { controller, email, processing, retention } = config.privacy;
@@ -15,4 +15,3 @@ fetch('/api/waitlist')
     document.querySelector('#privacy-preview').hidden = config.open;
   })
   .catch(() => {});
-
